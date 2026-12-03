@@ -62,17 +62,9 @@
     const role = document.createElement('p');
     role.textContent = 'Fable 5 is the intended protocol engineer. I set the scope and review changes. The records here are verifier executions. Model session evidence is published separately when available.';
     const openLab = lab.cloneNode(true);
-    const archiveToggle = document.createElement('button');
-    const back = document.createElement('button');
-    archiveToggle.textContent = 'Inspect historical workbench (8 records)';
-    back.textContent = 'Return to current verification';
-    archiveToggle.onclick = () => { panel.hidden = true; archive.hidden = false; back.hidden = false; back.focus(); };
-    back.onclick = () => { panel.hidden = false; archive.hidden = true; back.hidden = true; archiveToggle.focus(); };
-    body.append(h, brief, openLab, note, historyList, role, archiveToggle);
+    body.append(h, brief, openLab, note, historyList, role);
     panel.append(heading, body);
-    archive.before(panel, back);
-    archive.hidden = true;
-    back.hidden = true;
+    archive.before(panel);
     paintRuns();
   }
   const isConsole = location.pathname.replace(/\/$/,'') === root.pathname.replace(/\/$/,'');
