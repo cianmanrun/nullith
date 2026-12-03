@@ -1,20 +1,9 @@
-# nullith
+﻿# nullith
 
-The nullith frontend is based on a public archive of https://q-chain.dev/.
+An independent research notebook on post-quantum transfers and settlement on Solana.
+The four static pages cover the research console, protocol design, prompt library and handbook.
+The historical q-chain snapshot is retained in its original form and labelled in the interface.
 
-## Open locally
-
-Double-click `start-local.cmd`, or run `node server.mjs` here. Open
-http://127.0.0.1:4341/ in a browser.
-
-The public routes are `/`, `/chain`, `/prompts`, and `/docs`. The `site` folder
-contains their HTML, the required scripts, styles, fonts, icon, and a snapshot
-of the public build records. All four routes and navigation were checked in a
-browser with external network requests blocked.
-
-The build records are a snapshot from the time of packaging. This is a frontend
-copy; it does not include q-chain's private backend or make the original site's
-external services run locally. External links still point to their original
-destinations. To refresh the copy from the public site later, run `python
-mirror.py` (requires Python `requests`, `beautifulsoup4`, and `playwright`, plus
-Chrome).
+Edit the HTML and CSS in `site/`, then run `python prepare_pages.py` to update `docs/` for GitHub Pages.
+Run `node server.mjs` to preview at http://127.0.0.1:4341/.
+Links are relative and the public pages require no JavaScript or external data service.
