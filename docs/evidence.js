@@ -1,7 +1,7 @@
 (() => {
   const script = document.currentScript;
   const root = new URL('./', script.src);
-  const runs = 'https://github.com/Mathumo007/QCHAIN/actions/workflows/transfer.yml';
+  const runs = new URL('lab/#history', root).href;
   const bar = document.createElement('aside');
   bar.className = 'evidence-strip';
   bar.setAttribute('aria-label', 'Current nullith engineering work');
@@ -12,7 +12,7 @@
   lab.textContent = 'Run the first transfer →';
   const ci = document.createElement('a');
   ci.href = runs;
-  ci.textContent = 'Verification history ↗';
+  ci.textContent = 'Verification history →';
   const status = document.createElement('span');
   status.textContent = 'Local ledger · ML-DSA-44';
   bar.append(title, lab, ci, status);
@@ -30,12 +30,12 @@
     if (!historyList) return;
     historyList.replaceChildren();
     note.textContent = feedAvailable
-      ? 'Repository runs on main. Open a run to inspect its commands, revision and observed output.'
-      : 'View the verification history on GitHub for the latest recorded run.';
+      ? 'Repository runs on main. Open a run to inspect its revision, verification steps and result.'
+      : 'View the verification history for the latest recorded run.';
     for (const run of recent) {
       const line = document.createElement('li');
       const link = document.createElement('a');
-      link.href = run.html_url;
+      link.href = new URL('lab/?run='+run.id+'#history', root);
       link.textContent = '#' + run.run_number + ' · ' + run.head_sha.slice(0, 7) + ' · ' + (run.conclusion || run.status);
       line.append(link, ' · ' + new Date(run.created_at).toLocaleString());
       historyList.append(line);
@@ -83,10 +83,10 @@
       paintRuns();
       const run = recent[0];
       if (!run) return;
-      ci.href = run.html_url;
-      ci.textContent = 'CI #'+run.run_number+' · '+(run.conclusion || run.status)+' ↗';
+      ci.href = new URL('lab/?run='+run.id+'#history', root);
+      ci.textContent = 'CI #'+run.run_number+' · '+(run.conclusion || run.status)+' →';
       ci.title = run.head_sha+' · '+run.updated_at;
-    } catch { ci.href = runs; ci.textContent = 'Open verification history ↗'; }
+    } catch { ci.href = runs; ci.textContent = 'Open verification history →'; }
   }
   refresh();
   setInterval(() => { if (!document.hidden) refresh(); }, 60000);

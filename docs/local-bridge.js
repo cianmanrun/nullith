@@ -4,7 +4,13 @@
     const url = typeof input === 'string' ? input : input?.url || '';
     if (url.includes('supabase.co/rest/v1/quantumchain_builds')) {
       return originalFetch('/QCHAIN/snapshot/quantumchain_builds.json', {cache: 'no-store'})
-        .then(response => response.text())
+        .then(response => response.json())
+        .then(records => JSON.stringify(records.map(record => {
+          const displayText = value => typeof value === 'string'
+            ? value.replace(/q-chain/gi, 'this L2').replace(/shorproof/gi, 'signature')
+            : value;
+          return {...record, reasoning: displayText(record.reasoning), artifact: displayText(record.artifact)};
+        })))
         .then(body => new Response(body, {status: 200, headers: {'content-type': 'application/json'}}));
     }
     const target = new URL(url || location.href, location.href);
