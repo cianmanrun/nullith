@@ -43,8 +43,8 @@
   }
   function attachWorkbench() {
     const archive = [...document.querySelectorAll('main section')].find(s =>
-      s.firstElementChild?.textContent.toLowerCase().includes('build workbench'));
-    if (!archive || !archive.querySelector('button') || archive.dataset.researchView) return;
+      s.firstElementChild?.textContent.toLowerCase().includes('archived messages'));
+    if (!archive || archive.dataset.researchView) return;
     archive.dataset.researchView = 'ready';
     const panel = document.createElement('section');
     panel.className = archive.className;
