@@ -75,9 +75,9 @@
     back.hidden = true;
     paintRuns();
   }
-  const observer = new MutationObserver(attachWorkbench);
+  const observer = new MutationObserver(() => { mount(); attachWorkbench(); });
   if (location.pathname.replace(/\/$/,'') === root.pathname.replace(/\/$/,'')) {
-    observer.observe(document.querySelector('main') || document.body, {subtree:true,childList:true});
+    observer.observe(document.documentElement, {subtree:true,childList:true});
     attachWorkbench();
   }
   async function refresh() {
