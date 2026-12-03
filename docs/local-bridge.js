@@ -7,13 +7,15 @@
         .then(response => response.text())
         .then(body => new Response(body, {status: 200, headers: {'content-type': 'application/json'}}));
     }
+    const target = new URL(url || location.href, location.href);
+    if (target.origin === location.origin && (target.searchParams.has('_rsc') || new Headers(init?.headers).get('rsc') === '1')) return Promise.resolve(new Response(null, {status:204}));
     return originalFetch(input, init);
   };
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
     const url = new URL(link.href, location.href);
-    if (url.origin !== location.origin || !['/QCHAIN/', '/QCHAIN/chain/', '/QCHAIN/prompts/', '/QCHAIN/docs/'].includes(url.pathname)) return;
+    if (url.origin !== location.origin || !['/QCHAIN/', '/QCHAIN/chain/', '/QCHAIN/prompts/', '/QCHAIN/docs/'].includes(url.pathname.replace(/\/$/, '') + '/')) return;
     if (url.pathname === location.pathname && url.hash) return;
     event.preventDefault();
     event.stopImmediatePropagation();
