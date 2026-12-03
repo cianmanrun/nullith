@@ -2,6 +2,8 @@ import { createFixture, runCases } from './transfer.mjs';
 
 const output = document.querySelector('#results');
 let download;
+document.querySelectorAll('#run button').forEach(button => button.disabled = false);
+output.textContent = 'Ready. Choose a run to inspect its state transitions.';
 document.querySelector('#run').addEventListener('submit', async event => {
   event.preventDefault();
   const buttons = [...document.querySelectorAll('#run button')];
