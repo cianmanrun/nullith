@@ -76,7 +76,7 @@
   if (isConsole) attachWorkbench();
   async function refresh() {
     try {
-      const res = await fetch('https://api.github.com/repos/Mathumo007/QCHAIN/actions/workflows/transfer.yml/runs?branch=main&per_page=5', { cache: 'no-store' });
+      const res = await fetch('https://api.github.com/repos/cianmanrun/QCHAIN/actions/workflows/transfer.yml/runs?branch=main&per_page=5', { cache: 'no-store' });
       if (!res.ok) throw Error('unavailable');
       recent = (await res.json()).workflow_runs;
       feedAvailable = true;
