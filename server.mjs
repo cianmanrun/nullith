@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'site');
 const port = Number(process.env.PORT || 4341);
-const routes = new Set(['/', '/chain', '/prompts', '/docs']);
+const routes = new Set(['/', '/chain', '/prompts', '/docs', '/lab']);
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -31,7 +31,7 @@ http.createServer((request, response) => {
   const withinRoot = file === root || file.startsWith(root + path.sep);
   if (!withinRoot || !existsSync(file) || !statSync(file).isFile()) {
     response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    response.end('Not found in local q-chain frontend');
+    response.end('Not found in local nullith frontend');
     return;
   }
   response.writeHead(200, {
@@ -41,4 +41,4 @@ http.createServer((request, response) => {
   });
   if (request.method === 'HEAD') response.end();
   else createReadStream(file).pipe(response);
-}).listen(port, '127.0.0.1', () => console.log(`q-chain local frontend: http://127.0.0.1:${port}/`));
+}).listen(port, '127.0.0.1', () => console.log(`nullith local frontend: http://127.0.0.1:${port}/`));

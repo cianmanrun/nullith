@@ -1,9 +1,21 @@
 # nullith
 
-An independent research notebook on post-quantum transfers and settlement on Solana.
-The four static pages cover the research console, protocol design, prompt library and handbook.
-The historical q-chain snapshot is retained in its original form and labelled in the interface.
+Independent protocol engineering research into post-quantum transfers and settlement on Solana.
+[Run the transfer lab](https://mathumo007.github.io/QCHAIN/lab/) or [inspect verification runs](https://github.com/Mathumo007/QCHAIN/actions/workflows/transfer.yml).
 
-Edit the HTML and CSS in `site/`, then run `python prepare_pages.py` to update `docs/` for GitHub Pages.
-Run `node server.mjs` to preview at http://127.0.0.1:4341/.
-The console and expandable build records use the archived frontend scripts. The build feed reads the bundled historical snapshot. The Pages preparation script adapts paths to /QCHAIN/.
+## Reproduce the first signed transfer
+
+Use Node.js 24.14.1, then run:
+
+    npm ci
+    npm test
+
+The suite reads the published fixture and generates two fresh keypairs. It checks accepted transfers, changed recipient and amount, truncation, replay and balance conservation. Node/OpenSSL independently verifies the signatures. To inspect a downloaded browser fixture, run `node protocol/check.mjs path/to/fixture.json`.
+
+The 80-byte message contains the ASCII domain NULLITH1 (8), SHA3-256 sender key commitment (32), recipient (32), unsigned amount (4) and nonce (4). Integers are big-endian. An inline ML-DSA-44 signature adds 2,420 bytes. The 1,312-byte public key is supplied separately. All balances live in a fresh in-memory test ledger.
+
+## Published site
+
+`site/` is the editable frontend. Run `npm run build` after changing the browser lab, then `python prepare_pages.py` to generate the GitHub Pages copy in `docs/`. Start `node server.mjs` for local viewing. The current verification strip reads GitHub Actions and links directly to its log. The original eight q-chain reference records remain under `site/snapshot/`; historical costs and progress refer only to those records.
+
+Fable 5 is the intended protocol engineer; the developer sets permissions and reviews critical decisions. The first transfer and CI execute without a model account. No production network, bridge, settlement contract or protocol role for $nullith is enabled.

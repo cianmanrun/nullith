@@ -1,0 +1,22 @@
+name: Protocol engineering review
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.1
+      - run: npm ci --ignore-scripts
+      - run: node protocol/engineering-brief.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FABLE_MODEL_ID: ${{ vars.FABLE_MODEL_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-review
+          path: engineering-review.json
