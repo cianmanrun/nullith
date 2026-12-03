@@ -1,6 +1,6 @@
-# q-chain local frontend
+# nullith
 
-This folder is a local copy of the public frontend at https://q-chain.dev/.
+The nullith frontend is based on a public archive of https://q-chain.dev/.
 
 ## Open locally
 
