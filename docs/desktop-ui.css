@@ -127,3 +127,6 @@ body > footer { padding: 12px; }
 .current-work p,.current-work ul {margin:10px 0;}
 .current-work button {padding:4px 8px;border:1px solid #777;background:#dadbd9;box-shadow:var(--raised);}
 main [hidden],.lab-page [hidden] {display:none!important;}
+.nullith-ca { display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:2px 7px; border:1px solid #878f90; background:#454c50; color:#f8f8f6; font:12px/1.4 Tahoma,Arial,sans-serif; }
+.nullith-ca span { font-family:Consolas,monospace; overflow-wrap:anywhere; min-width:0; user-select:all; }
+.lab-page header>div {flex-wrap:wrap;}
