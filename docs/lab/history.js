@@ -1,5 +1,5 @@
 ﻿(async () => {
-  const api = 'https://api.github.com/repos/cianmanrun/QCHAIN/actions';
+  const api = 'https://api.github.com/repos/cianmanrun/nullith/actions';
   const summary = document.querySelector('#run-summary');
   const list = document.querySelector('#run-list');
   const detail = document.querySelector('#run-detail');

@@ -5,7 +5,7 @@ import shutil
 
 root = Path(__file__).resolve().parent
 target = root / 'docs'
-base = '/QCHAIN'
+base = '/nullith'
 shutil.copytree(root / 'site', target, dirs_exist_ok=True)
 for file in target.rglob('*'):
     if file.suffix not in {'.html', '.css', '.js'}:

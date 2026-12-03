@@ -3,7 +3,7 @@
   window.fetch = (input, init) => {
     const url = typeof input === 'string' ? input : input?.url || '';
     if (url.includes('supabase.co/rest/v1/quantumchain_builds')) {
-      return originalFetch('/QCHAIN/snapshot/quantumchain_builds.json', {cache: 'no-store'})
+      return originalFetch('/nullith/snapshot/quantumchain_builds.json', {cache: 'no-store'})
         .then(response => response.json())
         .then(records => JSON.stringify(records.map(record => {
           const displayText = value => typeof value === 'string'
@@ -21,7 +21,7 @@
     const link = event.target.closest?.('a[href]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
     const url = new URL(link.href, location.href);
-    if (url.origin !== location.origin || !['/QCHAIN/', '/QCHAIN/chain/', '/QCHAIN/prompts/', '/QCHAIN/docs/'].includes(url.pathname.replace(/\/$/, '') + '/')) return;
+    if (url.origin !== location.origin || !['/nullith/', '/nullith/chain/', '/nullith/prompts/', '/nullith/docs/'].includes(url.pathname.replace(/\/$/, '') + '/')) return;
     if (url.pathname === location.pathname && url.hash) return;
     event.preventDefault();
     event.stopImmediatePropagation();

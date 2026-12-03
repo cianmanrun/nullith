@@ -1,7 +1,7 @@
 # nullith
 
 Independent protocol engineering research into post-quantum transfers and settlement on Solana.
-[Run the transfer lab](https://cianmanrun.github.io/QCHAIN/lab/) or [inspect verification runs](https://github.com/cianmanrun/QCHAIN/actions/workflows/transfer.yml).
+[Run the transfer lab](https://cianmanrun.github.io/nullith/lab/) or [inspect verification runs](https://github.com/cianmanrun/nullith/actions/workflows/transfer.yml).
 
 ## Reproduce the first signed transfer
 
