@@ -75,11 +75,13 @@
     back.hidden = true;
     paintRuns();
   }
-  const observer = new MutationObserver(() => { mount(); attachWorkbench(); });
-  if (location.pathname.replace(/\/$/,'') === root.pathname.replace(/\/$/,'')) {
-    observer.observe(document.documentElement, {subtree:true,childList:true});
-    attachWorkbench();
-  }
+  const isConsole = location.pathname.replace(/\/$/,'') === root.pathname.replace(/\/$/,'');
+  const observer = new MutationObserver(() => {
+    mount();
+    if (isConsole) attachWorkbench();
+  });
+  observer.observe(document, {subtree:true,childList:true});
+  if (isConsole) attachWorkbench();
   async function refresh() {
     try {
       const res = await fetch('https://api.github.com/repos/Mathumo007/QCHAIN/actions/workflows/transfer.yml/runs?branch=main&per_page=5', { cache: 'no-store' });
